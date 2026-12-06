@@ -24,7 +24,6 @@ test("runs the ReAct loop, shows gate rejections and documents the running appli
   await expect(page.locator(".run-panel")).toContainText("eligible for a refund");
   await expect(page.locator(".step-card")).toHaveCount(4);
   await expect(page.locator(".replay-bar")).toBeVisible();
-  await page.waitForTimeout(400);
   await page.screenshot({ path: join(screenshots, "react-lab.png"), fullPage: true });
 
   // Gate rejection: a proposal tries to set tenant_id. Nothing runs for that step.
@@ -65,7 +64,15 @@ test("runs the ReAct loop, shows gate rejections and documents the running appli
   await page.screenshot({ path: join(screenshots, "api-explorer.png"), fullPage: true });
 
   await page.getByRole("button", { name: "Check My Understanding", exact: true }).click();
-  await page.getByRole("button", { name: "Check all 7 answers" }).isDisabled();
+  const grade = page.getByRole("button", { name: "Check all 7 answers" });
+  await expect(grade).toBeDisabled();
+  const questions = page.locator("article.question");
+  await expect(questions).toHaveCount(7);
+  for (let index = 0; index < 7; index += 1) {
+    await questions.nth(index).getByRole("button").first().click();
+  }
+  await grade.click();
+  await expect(page.getByRole("status")).toContainText("/ 7 correct");
   await page.screenshot({ path: join(screenshots, "understanding.png"), fullPage: true });
 
   expect(failures).toEqual([]);

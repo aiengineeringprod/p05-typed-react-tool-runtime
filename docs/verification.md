@@ -1,5 +1,29 @@
 # Verification
 
+## Current isolated fixture Compose release
+
+The 2026-12-05 working-tree campaign passed **96 backend, 22 frontend and 2
+browser tests**, with zero skipped tests. Images built successfully; the
+Compose-served UI passed readiness, 11-path OpenAPI and Swagger smoke checks.
+The browser verified the four-call refund flow, tenant-injection refusal,
+bounded transient retry, learning pages, all seven quiz answers and phone overflow.
+Eight current captures are persisted in `docs/screenshots/` and linked from the README.
+
+[Machine-readable report](../../../quality/ci-checks/p05-browser-release/results.json)
+and redacted sibling logs record the commands and cleanup.
+Source SHA-256: `3330b9c029cd8f0a9b955a052fd9d62f2c5caa0a6d9aba25a50d78e8b2b1c5f1`.
+Owned namespace: `ci-p05-8dfb849f2f15`; cleanup passed.
+
+Run `python3 .github/scripts/compose_ci.py --project-id p05 --browser` from the
+project root to repeat the fixture gate with temporary example-based credentials.
+The runner never reads the real `.env`. Existing databases and volumes were not
+changed. This is not a clean-checkout reproduction, hosted Actions run, live Azure
+check, collector query, performance measurement or independent acceptance.
+
+## Historical native verification
+
+The remaining sections describe the original native run, not the current campaign.
+
 Status key: **Pass** (run here and passing), **Not run** (not executed in this environment).
 
 ## Environment for this run
@@ -55,7 +79,7 @@ Note on paths: this checkout's path contains a colon. Vite's dev server blocks f
 
 `tests/adversarial/test_injection.py`: goal text cannot widen tools; cross-tenant references; instruction-like tool output stays data; identity smuggling for seven field names; hostile argument values fail without echo; rejected proposals consume the step budget; a caller with no scopes executes nothing.
 
-## Not verified
+## Historical unverified items
 
 - Docker Compose (build, `up`, `/health/ready` through nginx, `test` profile).
 - Live Azure OpenAI planner.
